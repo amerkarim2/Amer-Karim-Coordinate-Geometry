@@ -9,8 +9,8 @@ suite runs.
 
 Built by **Amer Karim**.
 
-- Live page: https://amerkarim114-hab.github.io/Amer-Karim-Coordinate-Geometry-Calculator/
-- Source: https://github.com/amerkarim114-hab/Amer-Karim-Coordinate-Geometry-Calculator
+- Live page: https://amerkarim2.github.io/Amer-Karim-Coordinate-Geometry/
+- Source: https://github.com/amerkarim2/Amer-Karim-Coordinate-Geometry
 
 ## Worked examples the tests assert
 
