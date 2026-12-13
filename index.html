@@ -1,56 +1,56 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amer Karim — Coordinate Geometry Calculator</title>
+<title>عامر كريم — حاسبة الهندسة التحليلية | Amer Karim</title>
 <style>
-:root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff}
+:root{--bg:#f4f6fa;--card:#fff;--line:#d6dde8;--txt:#16202e;--dim:#5b6b80;--acc:#0f766e}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.7 system-ui,Tahoma,sans-serif}
 header{padding:26px 20px 8px;max-width:920px;margin:0 auto}
 h1{font-size:22px;margin:0 0 6px}
 header p{color:var(--dim);margin:0;font-size:14px}
 main{max-width:920px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .card h2{font-size:16px;margin:0 0 4px}
-.card .hint{color:var(--dim);font-size:13px;margin:0 0 12px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.hint{color:var(--dim);font-size:13px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:8px}
 label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px}
-input,select{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:96px}
-select{width:auto}
-button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
-button:hover{filter:brightness(1.08)}
+input,select{border:1px solid var(--line);background:#fff;color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:110px;direction:ltr;text-align:left;font-family:inherit}
+button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer;font-family:inherit}
 .out{margin-top:12px;font-size:15px}
 .out table{border-collapse:collapse;width:100%}
-.out td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.out td:first-child{color:var(--dim);width:42%}
-.err{color:#ff8a8a}
+.out td{padding:5px 8px;border-bottom:1px solid var(--line)}
+.out td:first-child{color:var(--dim);width:44%}
+.out td:last-child{direction:ltr;text-align:right}
+.err{color:#b3261e}
 footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-size:13px}
+.ltr{direction:ltr;unicode-bidi:isolate}
 </style>
 </head>
 <body>
 <header>
-  <h1>Coordinate Geometry Calculator</h1>
-  <p>Distance, midpoint, section formula, line equations, angles, perpendicular distance, circles and triangles from coordinates. Built for the Egyptian Thanawiya analytic geometry course by Amer Karim.</p>
+  <h1>حاسبة الهندسة التحليلية</h1>
+  <p>المسافة والمنتصف وصيغة التقسيم ومعادلات المستقيمات والزوايا والمسافة العمودية والدوائر والمثلثات من الإحداثيات. إعداد المهندس عامر كريم لمقرر الهندسة التحليلية في الثانوية العامة.</p>
 </header>
 <main>
   <section class="card">
-    <h2>1. Two points</h2>
-    <p class="hint">Distance, midpoint, slope, inclination and the line through both points.</p>
+    <h2>١. نقطتان</h2>
+    <p class="hint">المسافة، والمنتصف، والميل، وزاوية الميل، والمستقيم المار بالنقطتين.</p>
     <div class="row">
       <label>x₁<input id="x1" type="number" value="1" step="any"></label>
       <label>y₁<input id="y1" type="number" value="2" step="any"></label>
       <label>x₂<input id="x2" type="number" value="4" step="any"></label>
       <label>y₂<input id="y2" type="number" value="6" step="any"></label>
-      <button id="btnPoints">Compute</button>
+      <button id="btnPoints">احسب</button>
     </div>
     <div class="out" id="outPoints"></div>
   </section>
 
   <section class="card">
-    <h2>2. Section formula</h2>
-    <p class="hint">The point dividing the join of the two points in the ratio m : n.</p>
+    <h2>٢. صيغة التقسيم</h2>
+    <p class="hint">النقطة التي تقسم القطعة الواصلة بين النقطتين بنسبة <span class="ltr">m : n</span>.</p>
     <div class="row">
       <label>x₁<input id="sx1" type="number" value="0" step="any"></label>
       <label>y₁<input id="sy1" type="number" value="0" step="any"></label>
@@ -58,97 +58,97 @@ footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-s
       <label>y₂<input id="sy2" type="number" value="3" step="any"></label>
       <label>m<input id="sm" type="number" value="1" step="any"></label>
       <label>n<input id="sn" type="number" value="2" step="any"></label>
-      <label>Division
+      <label>نوع التقسيم
         <select id="sext">
-          <option value="internal">internal</option>
-          <option value="external">external</option>
+          <option value="internal">داخلي</option>
+          <option value="external">خارجي</option>
         </select>
       </label>
-      <button id="btnSection">Compute</button>
+      <button id="btnSection">احسب</button>
     </div>
     <div class="out" id="outSection"></div>
   </section>
 
   <section class="card">
-    <h2>3. Lines</h2>
-    <p class="hint">A line through a point, parallel or perpendicular to a given slope, plus the acute angle between two lines.</p>
+    <h2>٣. المستقيمات</h2>
+    <p class="hint">مستقيم يمر بنقطة، موازٍ لميل معطى أو عمودي عليه، ثم الزاوية الحادة بين مستقيمين.</p>
     <div class="row">
-      <label>Slope m<input id="lm" type="number" value="2" step="any"></label>
-      <label>Point x₀<input id="lx0" type="number" value="0" step="any"></label>
-      <label>Point y₀<input id="ly0" type="number" value="5" step="any"></label>
-      <button id="btnLine">Line through point</button>
+      <label>الميل m<input id="lm" type="number" value="2" step="any"></label>
+      <label>إحداثي النقطة x₀<input id="lx0" type="number" value="0" step="any"></label>
+      <label>إحداثي النقطة y₀<input id="ly0" type="number" value="5" step="any"></label>
+      <button id="btnLine">مستقيم يمر بالنقطة</button>
     </div>
     <div class="out" id="outLine"></div>
     <div class="row" style="margin-top:14px">
       <label>m₁<input id="am1" type="number" value="1" step="any"></label>
       <label>m₂<input id="am2" type="number" value="-1" step="any"></label>
-      <button id="btnAngle">Angle between lines</button>
+      <button id="btnAngle">الزاوية بين مستقيمين</button>
     </div>
     <div class="out" id="outAngle"></div>
   </section>
 
   <section class="card">
-    <h2>4. Distance from a point to a line</h2>
-    <p class="hint">Line in the form ax + by + c = 0, with the foot of the perpendicular.</p>
+    <h2>٤. المسافة من نقطة إلى مستقيم</h2>
+    <p class="hint">المستقيم على الصورة <span class="ltr">ax + by + c = 0</span>، مع القدم العمودية.</p>
     <div class="row">
       <label>a<input id="pa" type="number" value="3" step="any"></label>
       <label>b<input id="pb" type="number" value="4" step="any"></label>
       <label>c<input id="pc" type="number" value="-10" step="any"></label>
-      <label>Point x₀<input id="px" type="number" value="0" step="any"></label>
-      <label>Point y₀<input id="py" type="number" value="0" step="any"></label>
-      <button id="btnDist">Compute</button>
+      <label>إحداثي النقطة x₀<input id="px" type="number" value="0" step="any"></label>
+      <label>إحداثي النقطة y₀<input id="py" type="number" value="0" step="any"></label>
+      <button id="btnDist">احسب</button>
     </div>
     <div class="out" id="outDist"></div>
   </section>
 
   <section class="card">
-    <h2>5. Circles</h2>
-    <p class="hint">Centre and radius from the general equation x² + y² + Dx + Ey + F = 0, or from three points on the circle.</p>
+    <h2>٥. الدوائر</h2>
+    <p class="hint">المركز ونصف القطر من المعادلة العامة <span class="ltr">x² + y² + Dx + Ey + F = 0</span>، أو من ثلاث نقاط على الدائرة.</p>
     <div class="row">
       <label>D<input id="gD" type="number" value="-4" step="any"></label>
       <label>E<input id="gE" type="number" value="-6" step="any"></label>
       <label>F<input id="gF" type="number" value="9" step="any"></label>
-      <button id="btnCircle">From equation</button>
+      <button id="btnCircle">من المعادلة</button>
     </div>
     <div class="out" id="outCircle"></div>
     <div class="row" style="margin-top:14px">
-      <label>P₁ x<input id="c1x" type="number" value="0" step="any"></label>
-      <label>P₁ y<input id="c1y" type="number" value="0" step="any"></label>
-      <label>P₂ x<input id="c2x" type="number" value="4" step="any"></label>
-      <label>P₂ y<input id="c2y" type="number" value="0" step="any"></label>
-      <label>P₃ x<input id="c3x" type="number" value="0" step="any"></label>
-      <label>P₃ y<input id="c3y" type="number" value="4" step="any"></label>
-      <button id="btnCirc3">From three points</button>
+      <label>النقطة الأولى x<input id="c1x" type="number" value="0" step="any"></label>
+      <label>النقطة الأولى y<input id="c1y" type="number" value="0" step="any"></label>
+      <label>النقطة الثانية x<input id="c2x" type="number" value="4" step="any"></label>
+      <label>النقطة الثانية y<input id="c2y" type="number" value="0" step="any"></label>
+      <label>النقطة الثالثة x<input id="c3x" type="number" value="0" step="any"></label>
+      <label>النقطة الثالثة y<input id="c3y" type="number" value="4" step="any"></label>
+      <button id="btnCirc3">من ثلاث نقاط</button>
     </div>
     <div class="out" id="outCirc3"></div>
     <div class="row" style="margin-top:14px">
-      <label>Line a<input id="la" type="number" value="1" step="any"></label>
-      <label>Line b<input id="lb" type="number" value="-1" step="any"></label>
-      <label>Line c<input id="lc" type="number" value="0" step="any"></label>
-      <label>Centre x<input id="ccx" type="number" value="0" step="any"></label>
-      <label>Centre y<input id="ccy" type="number" value="0" step="any"></label>
-      <label>Radius r<input id="ccr" type="number" value="2" step="any"></label>
-      <button id="btnInter">Line meets circle</button>
+      <label>معامل a<input id="la" type="number" value="1" step="any"></label>
+      <label>معامل b<input id="lb" type="number" value="-1" step="any"></label>
+      <label>معامل c<input id="lc" type="number" value="0" step="any"></label>
+      <label>إحداثي المركز x<input id="ccx" type="number" value="0" step="any"></label>
+      <label>إحداثي المركز y<input id="ccy" type="number" value="0" step="any"></label>
+      <label>نصف القطر r<input id="ccr" type="number" value="2" step="any"></label>
+      <button id="btnInter">مستقيم يقطع دائرة</button>
     </div>
     <div class="out" id="outInter"></div>
   </section>
 
   <section class="card">
-    <h2>6. Triangle from coordinates</h2>
-    <p class="hint">Area, centroid, and whether the three points are collinear.</p>
+    <h2>٦. المثلث من إحداثياته</h2>
+    <p class="hint">المساحة، ومركز الثقل، وهل النقاط الثلاث على استقامة واحدة.</p>
     <div class="row">
-      <label>A x<input id="t1x" type="number" value="0" step="any"></label>
-      <label>A y<input id="t1y" type="number" value="0" step="any"></label>
-      <label>B x<input id="t2x" type="number" value="4" step="any"></label>
-      <label>B y<input id="t2y" type="number" value="0" step="any"></label>
-      <label>C x<input id="t3x" type="number" value="0" step="any"></label>
-      <label>C y<input id="t3y" type="number" value="3" step="any"></label>
-      <button id="btnTri">Compute</button>
+      <label>إحداثي A x<input id="t1x" type="number" value="0" step="any"></label>
+      <label>إحداثي A y<input id="t1y" type="number" value="0" step="any"></label>
+      <label>إحداثي B x<input id="t2x" type="number" value="4" step="any"></label>
+      <label>إحداثي B y<input id="t2y" type="number" value="0" step="any"></label>
+      <label>إحداثي C x<input id="t3x" type="number" value="0" step="any"></label>
+      <label>إحداثي C y<input id="t3y" type="number" value="3" step="any"></label>
+      <button id="btnTri">احسب</button>
     </div>
     <div class="out" id="outTri"></div>
   </section>
 </main>
-<footer>Amer Karim · coordinate geometry tool · results rounded to 4 decimals.</footer>
+<footer>المهندس عامر كريم · <span class="ltr">Amer Karim</span> · أداة الهندسة التحليلية · النتائج مقربة إلى أربع مراتب عشرية.</footer>
 <script src="lib.js"></script>
 <script>
 function $(id){ return document.getElementById(id); }
@@ -168,7 +168,7 @@ function table(el, pairs){
 }
 function fail(el, m){ el.innerHTML = '<span class="err">' + m + '</span>'; }
 function need(el, ids){
-  for (var i = 0; i < ids.length; i++) if (!isFinite(num(ids[i]))) { fail(el, 'Fill every box with a number.'); return false; }
+  for (var i = 0; i < ids.length; i++) if (!isFinite(num(ids[i]))) { fail(el, 'املأ كل صندوق برقم.'); return false; }
   return true;
 }
 
@@ -179,11 +179,11 @@ $('btnPoints').onclick = function(){
   var mid = CoordLib.midpoint(x1, y1, x2, y2);
   var line = CoordLib.lineThrough(x1, y1, x2, y2);
   table($('outPoints'), [
-    ['Distance', fmt(CoordLib.distance(x1, y1, x2, y2))],
-    ['Midpoint', '(' + fmt(mid.x) + ', ' + fmt(mid.y) + ')'],
-    ['Slope', m === null ? 'undefined (vertical line)' : fmt(m)],
-    ['Inclination', fmt(CoordLib.inclinationDeg(m), 2) + '°'],
-    ['Line', line.eq]
+    ['المسافة', fmt(CoordLib.distance(x1, y1, x2, y2))],
+    ['المنتصف', '(' + fmt(mid.x) + ', ' + fmt(mid.y) + ')'],
+    ['الميل', m === null ? 'غير معرّف (مستقيم رأسي)' : fmt(m)],
+    ['زاوية الميل', fmt(CoordLib.inclinationDeg(m), 2) + '°'],
+    ['المستقيم', line.eq]
   ]);
 };
 
@@ -193,8 +193,8 @@ $('btnSection').onclick = function(){
   var r = CoordLib.sectionFormula(num('sx1'), num('sy1'), num('sx2'), num('sy2'), num('sm'), num('sn'), external);
   if (!r.ok) { fail($('outSection'), r.reason); return; }
   table($('outSection'), [
-    ['Division', (external ? 'external' : 'internal') + ' in ratio ' + num('sm') + ' : ' + num('sn')],
-    ['Point', '(' + fmt(r.x) + ', ' + fmt(r.y) + ')']
+    ['التقسيم', (external ? 'خارجي' : 'داخلي') + ' بنسبة ' + num('sm') + ' : ' + num('sn')],
+    ['النقطة', '(' + fmt(r.x) + ', ' + fmt(r.y) + ')']
   ]);
 };
 
@@ -204,10 +204,10 @@ $('btnLine').onclick = function(){
   var par = CoordLib.parallelThrough(m, x0, y0);
   var perp = CoordLib.perpendicularThrough(m, x0, y0);
   table($('outLine'), [
-    ['Through', '(' + fmt(x0) + ', ' + fmt(y0) + ')'],
-    ['Parallel line', par.eq],
-    ['Perpendicular line', perp.eq],
-    ['Standard form', CoordLib.standardForm(par.m, par.b).eq]
+    ['يمر بالنقطة', '(' + fmt(x0) + ', ' + fmt(y0) + ')'],
+    ['المستقيم الموازي', par.eq],
+    ['المستقيم العمودي', perp.eq],
+    ['الصورة العامة', CoordLib.standardForm(par.m, par.b).eq]
   ]);
 };
 
@@ -215,8 +215,8 @@ $('btnAngle').onclick = function(){
   if (!need($('outAngle'), ['am1','am2'])) return;
   var a = CoordLib.angleBetween(num('am1'), num('am2'));
   table($('outAngle'), [
-    ['Acute angle', fmt(a, 3) + '°'],
-    ['Lines are', Math.abs(a - 90) < 1e-9 ? 'perpendicular' : (Math.abs(a) < 1e-9 ? 'parallel (same line)' : 'neither parallel nor perpendicular')]
+    ['الزاوية الحادة', fmt(a, 3) + '°'],
+    ['المستقيمان', Math.abs(a - 90) < 1e-9 ? 'متعامدان' : (Math.abs(a) < 1e-9 ? 'متوازيان (مستقيم واحد)' : 'لا متوازيان ولا متعامدان')]
   ]);
 };
 
@@ -224,12 +224,12 @@ $('btnDist').onclick = function(){
   if (!need($('outDist'), ['pa','pb','pc','px','py'])) return;
   var a = num('pa'), b = num('pb'), c = num('pc'), x0 = num('px'), y0 = num('py');
   var d = CoordLib.distancePointLine(a, b, c, x0, y0);
-  if (d === null) { fail($('outDist'), 'a and b cannot both be zero.'); return; }
+  if (d === null) { fail($('outDist'), 'المعاملان a و b لا يكونان صفرًا معًا.'); return; }
   var f = CoordLib.footPerpendicular(a, b, c, x0, y0);
   table($('outDist'), [
-    ['Line', a + 'x ' + (b < 0 ? '− ' : '+ ') + Math.abs(b) + 'y ' + (c < 0 ? '− ' : '+ ') + Math.abs(c) + ' = 0'],
-    ['Distance', fmt(d)],
-    ['Foot of perpendicular', '(' + fmt(f.x) + ', ' + fmt(f.y) + ')']
+    ['المستقيم', a + 'x ' + (b < 0 ? '− ' : '+ ') + Math.abs(b) + 'y ' + (c < 0 ? '− ' : '+ ') + Math.abs(c) + ' = 0'],
+    ['المسافة', fmt(d)],
+    ['القدم العمودية', '(' + fmt(f.x) + ', ' + fmt(f.y) + ')']
   ]);
 };
 
@@ -238,8 +238,8 @@ $('btnCircle').onclick = function(){
   var r = CoordLib.circleFromGeneral(num('gD'), num('gE'), num('gF'));
   if (!r.ok) { fail($('outCircle'), r.reason); return; }
   table($('outCircle'), [
-    ['Centre', '(' + fmt(r.cx) + ', ' + fmt(r.cy) + ')'],
-    ['Radius', fmt(r.r)]
+    ['المركز', '(' + fmt(r.cx) + ', ' + fmt(r.cy) + ')'],
+    ['نصف القطر', fmt(r.r)]
   ]);
 };
 
@@ -249,9 +249,9 @@ $('btnCirc3').onclick = function(){
   var r = CoordLib.circleFrom3Points(p1, p2, p3);
   if (!r.ok) { fail($('outCirc3'), r.reason); return; }
   table($('outCirc3'), [
-    ['Centre', '(' + fmt(r.cx) + ', ' + fmt(r.cy) + ')'],
-    ['Radius', fmt(r.r)],
-    ['Equation', '(x ' + (r.cx < 0 ? '+ ' : '− ') + fmt(Math.abs(r.cx)) + ')² + (y ' + (r.cy < 0 ? '+ ' : '− ') + fmt(Math.abs(r.cy)) + ')² = ' + fmt(r.r * r.r)]
+    ['المركز', '(' + fmt(r.cx) + ', ' + fmt(r.cy) + ')'],
+    ['نصف القطر', fmt(r.r)],
+    ['المعادلة', '(x ' + (r.cx < 0 ? '+ ' : '− ') + fmt(Math.abs(r.cx)) + ')² + (y ' + (r.cy < 0 ? '+ ' : '− ') + fmt(Math.abs(r.cy)) + ')² = ' + fmt(r.r * r.r)]
   ]);
 };
 
@@ -259,13 +259,13 @@ $('btnInter').onclick = function(){
   if (!need($('outInter'), ['la','lb','lc','ccx','ccy','ccr'])) return;
   var r = CoordLib.lineCircleIntersect(num('la'), num('lb'), num('lc'), num('ccx'), num('ccy'), num('ccr'));
   if (!r.ok) { fail($('outInter'), r.reason); return; }
-  var rows = [['Distance from centre to line', fmt(r.distance)]];
-  if (r.count === 0) rows.push(['Result', 'the line misses the circle']);
-  else if (r.count === 1) rows.push(['Result', 'tangent at (' + fmt(r.points[0].x) + ', ' + fmt(r.points[0].y) + ')']);
+  var rows = [['المسافة من المركز إلى المستقيم', fmt(r.distance)]];
+  if (r.count === 0) rows.push(['النتيجة', 'المستقيم لا يقطع الدائرة']);
+  else if (r.count === 1) rows.push(['النتيجة', 'مماس للدائرة عند (' + fmt(r.points[0].x) + ', ' + fmt(r.points[0].y) + ')']);
   else {
-    rows.push(['Result', 'the line cuts the circle at two points']);
-    rows.push(['Point 1', '(' + fmt(r.points[0].x) + ', ' + fmt(r.points[0].y) + ')']);
-    rows.push(['Point 2', '(' + fmt(r.points[1].x) + ', ' + fmt(r.points[1].y) + ')']);
+    rows.push(['النتيجة', 'المستقيم يقطع الدائرة في نقطتين']);
+    rows.push(['النقطة الأولى', '(' + fmt(r.points[0].x) + ', ' + fmt(r.points[0].y) + ')']);
+    rows.push(['النقطة الثانية', '(' + fmt(r.points[1].x) + ', ' + fmt(r.points[1].y) + ')']);
   }
   table($('outInter'), rows);
 };
@@ -276,9 +276,9 @@ $('btnTri').onclick = function(){
   var area = CoordLib.triangleArea(p1, p2, p3);
   var cen = CoordLib.centroid(p1, p2, p3);
   table($('outTri'), [
-    ['Area', fmt(area)],
-    ['Centroid', '(' + fmt(cen.x) + ', ' + fmt(cen.y) + ')'],
-    ['Collinear', CoordLib.collinear(p1, p2, p3) ? 'yes (area is zero)' : 'no']
+    ['المساحة', fmt(area)],
+    ['مركز الثقل', '(' + fmt(cen.x) + ', ' + fmt(cen.y) + ')'],
+    ['على استقامة واحدة', CoordLib.collinear(p1, p2, p3) ? 'نعم (المساحة صفر)' : 'لا']
   ]);
 };
 </script>

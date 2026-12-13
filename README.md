@@ -7,6 +7,10 @@ their general equation and from three points, line-circle intersections, triangl
 collinearity and the section formula. Every number on the page comes from `lib.js`, the file the test
 suite runs.
 
+
+The page is Arabic throughout: heading, labels, hints, card captions, the result rows and every refusal
+message. Only the algebra and the units stay Latin, inside left-to-right spans.
+
 Built by **Amer Karim**.
 
 - Live page: https://amerkarim2.github.io/Amer-Karim-Coordinate-Geometry/

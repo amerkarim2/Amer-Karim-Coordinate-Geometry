@@ -53,12 +53,12 @@
   function circleFromGeneral(D, E, F) {
     var cx = -D / 2, cy = -E / 2;
     var r2 = cx * cx + cy * cy - F;
-    if (r2 < -1e-12) return { ok: false, reason: 'not a real circle (r² < 0)' };
+    if (r2 < -1e-12) return { ok: false, reason: 'ليست دائرة حقيقية (r² < 0)' };
     return { ok: true, cx: cx, cy: cy, r: Math.sqrt(Math.max(r2, 0)), r2: r2 };
   }
   function circleFrom3Points(p1, p2, p3) {
     var d = 2 * (p1.x * (p2.y - p3.y) + p2.x * (p3.y - p1.y) + p3.x * (p1.y - p2.y));
-    if (Math.abs(d) < 1e-12) return { ok: false, reason: 'the three points are collinear' };
+    if (Math.abs(d) < 1e-12) return { ok: false, reason: 'النقاط الثلاث على استقامة واحدة' };
     var s1 = p1.x * p1.x + p1.y * p1.y, s2 = p2.x * p2.x + p2.y * p2.y, s3 = p3.x * p3.x + p3.y * p3.y;
     var cx = (s1 * (p2.y - p3.y) + s2 * (p3.y - p1.y) + s3 * (p1.y - p2.y)) / d;
     var cy = (s1 * (p3.x - p2.x) + s2 * (p1.x - p3.x) + s3 * (p2.x - p1.x)) / d;
@@ -67,7 +67,7 @@
   }
   function lineCircleIntersect(a, b, c, cx, cy, r) {
     var d = distancePointLine(a, b, c, cx, cy);
-    if (d === null) return { ok: false, reason: 'invalid line' };
+    if (d === null) return { ok: false, reason: 'مستقيم غير صالح' };
     if (d > r + 1e-12) return { ok: true, count: 0, distance: d };
     var foot = footPerpendicular(a, b, c, cx, cy);
     if (Math.abs(d - r) <= 1e-12) return { ok: true, count: 1, distance: d, points: [foot] };
@@ -89,10 +89,10 @@
   function collinear(p1, p2, p3) { return triangleArea(p1, p2, p3) < 1e-9; }
   function sectionFormula(x1, y1, x2, y2, m, n, external) {
     if (external) {
-      if (Math.abs(m - n) < 1e-12) return { ok: false, reason: 'm = n gives no finite external division point' };
+      if (Math.abs(m - n) < 1e-12) return { ok: false, reason: 'm = n لا يعطي نقطة تقسيم خارجي منتهية' };
       return { ok: true, x: (m * x2 - n * x1) / (m - n), y: (m * y2 - n * y1) / (m - n) };
     }
-    if (m + n === 0) return { ok: false, reason: 'm + n must not be zero' };
+    if (m + n === 0) return { ok: false, reason: 'm + n لا يكون صفرًا' };
     return { ok: true, x: (m * x2 + n * x1) / (m + n), y: (m * y2 + n * y1) / (m + n) };
   }
   return {
